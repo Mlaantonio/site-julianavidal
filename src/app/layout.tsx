@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Marcellus } from "next/font/google";
 import Header from "@/components/Header";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-const sans = Inter({
+// Fonte do site inteiro, textos e títulos (só tem o peso 400)
+const sans = Marcellus({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${serif.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="pt-BR" className={`${sans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
         <Header />

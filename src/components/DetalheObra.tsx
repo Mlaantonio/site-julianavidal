@@ -163,7 +163,8 @@ export default function DetalheObra({ obras, indexInicial, rectOrigem, onFechar 
               </p>
             </div>
             <div className="overflow-hidden mt-3">
-              <h2 data-anima className="font-serif text-5xl md:text-7xl leading-[0.95]">
+              {/* pb: espaço para as pernas do g/p/q não serem cortadas pela máscara */}
+              <h2 data-anima className="font-serif text-5xl md:text-7xl leading-[1.05] pb-[0.15em]">
                 {obra.titulo}
               </h2>
             </div>

@@ -39,7 +39,9 @@ function montarSlots(obras: Obra[]): Slot[] {
       jx: (rand(i + 1) - 0.5) * 0.35,
       jy: (rand(i + 101) - 0.5) * 0.35,
       escala: 0.7 + rand(i + 201) * 0.35,
-      giro: (rand(i + 301) - 0.5) * 30,
+      // arredondado: com muitas casas decimais, o navegador arredonda diferente
+      // do servidor e o React acusa erro de hidratação
+      giro: Math.round((rand(i + 301) - 0.5) * 300) / 10,
     });
   }
   return slots;
@@ -191,6 +193,8 @@ export default function Galeria({ obras }: { obras: Obra[] }) {
               itensRef.current[i] = el;
             }}
             className="absolute left-0 top-0 will-change-transform"
+            // tamanho inicial até o primeiro quadro da animação calcular o real
+            style={{ width: 240, height: 240 }}
           >
             <button
               type="button"

@@ -14,7 +14,8 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
+  /* Títulos (classe font-serif) também usam a Marcellus */
+  --font-serif: var(--font-sans);
 }
 
 body {

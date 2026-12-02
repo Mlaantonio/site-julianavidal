@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata = { title: "Contato — Juliana Vidal" };
 
@@ -56,6 +57,12 @@ export default function Contato() {
           </li>
         ))}
       </ul>
+      <Link
+        href="/"
+        className="mt-16 inline-block text-xs uppercase tracking-[0.2em] hover:italic"
+      >
+        ← Voltar à galeria
+      </Link>
     </section>
   );
 }

@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("PRISMA_DATABASE_URL")
+}
+
+model tbusuarios {
+  idUser            Int             @id @default(autoincrement())
+  nomeUser          String          @unique @db.VarChar(50)
+  senhaHash         String          @db.VarChar(255)
+  emailUser         String          @unique
+  ativo             Boolean         @default(true)
+  criadoEm          DateTime        @default(now())
+  atualizadoEm      DateTime        @updatedAt
+  tblogs_acesso     tblogs_acesso[]
+  tbrecuperasenha   tbrecuperasenha[]
+}
+
+model tblogs_acesso {
+  id         Int        @id @default(autoincrement())
+  userId     Int
+  token      String     @db.VarChar(64)
+  data_login DateTime   @db.Timestamp(6)
+  tbusuarios tbusuarios @relation(fields: [userId], references: [idUser], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model tbrecuperasenha {
+  id                Int  @id @default(autoincrement())
+  iduser            Int
+  datasolicita      DateTime? @default(now())
+  emailreceb        String?
+  codigorecuperacao Int?
+  statusenv         Boolean @default(false)
+  tbusuarios        tbusuarios?        @relation(fields: [iduser], references: [idUser], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model produtos{
+    idProd              Int         @id @default(autoincrement())
+    nomeProd            String      @db.VarChar(70)     
+    descricaoProd       String?     @db.VarChar(1000)
+    linkImagemTopo      String?     @db.VarChar(600)
+    linkImagemPerfil    String?     @db.VarChar(600)
+    precoProd           float
+    alturacm            float
+    larguracm           flaot
+    comprimentocm       float
+    
+}
+
+model agenda{
+    idAgenda         Int         @id @default(autoincrement())
+    titulo           String      @db.VarChar(70) 
+    bannerLink       String?     @db.VarChar(600)   
+}

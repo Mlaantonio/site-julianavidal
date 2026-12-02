@@ -138,7 +138,7 @@ export default function DetalheObra({ obras, indexInicial, rectOrigem, onFechar 
     <div ref={raizRef} className="fixed inset-0 z-30" role="dialog" aria-modal="true" aria-label={obra.titulo}>
       <div ref={fundoRef} className="absolute inset-0 bg-background" />
 
-      <div className="relative grid h-full grid-rows-[auto_1fr] md:grid-cols-2 md:grid-rows-1 gap-6 px-6 pt-28 pb-8 md:pt-24">
+      <div className="relative grid h-full grid-rows-[auto_1fr] md:grid-cols-2 md:grid-rows-1 gap-6 px-6 pt-40 pb-8 md:pt-48">
         {/* Quadro da foto de perfil */}
         <div ref={quadroRef} className="relative h-[52vh] md:h-full">
           <div ref={perfilRef} className="absolute inset-0 overflow-hidden" style={{ clipPath: "inset(100% 0% 0% 0%)" }}>

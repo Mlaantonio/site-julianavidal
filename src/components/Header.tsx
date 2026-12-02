@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { useObraAberta } from "./ObraAbertaContext";
 
 const links = [
   { href: "/", label: "Obras" },
@@ -13,6 +14,7 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const { obraAberta } = useObraAberta();
   const overlayRef = useRef<HTMLDivElement>(null);
 
   // Animação de abrir/fechar o menu em tela cheia
@@ -47,14 +49,33 @@ export default function Header() {
           open ? "text-background" : "text-foreground"
         }`}
       >
-        <Link href="/" onClick={() => setOpen(false)} className="pointer-events-auto">
+        {/* Os dois logos ficam sobrepostos (mesma célula do grid) e trocam com fade:
+            emblema na galeria, versão simples com uma obra aberta */}
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          aria-label="Juliana Vidal — início"
+          className={`pointer-events-auto grid transition-[filter] duration-500 ${open ? "invert" : ""}`}
+        >
           <Image
             src="/logo-transparente.png"
-            alt="Juliana Vidal"
+            alt=""
+            width={738}
+            height={853}
+            priority
+            className={`col-start-1 row-start-1 h-auto w-40 md:w-56 transition-opacity duration-500 ${
+              obraAberta ? "opacity-0" : "opacity-100"
+            }`}
+          />
+          <Image
+            src="/logo-transparente-simples.png"
+            alt=""
             width={457}
             height={235}
             priority
-            className={`h-auto w-28 md:w-36 transition-[filter] duration-500 ${open ? "invert" : ""}`}
+            className={`col-start-1 row-start-1 h-auto w-56 md:w-72 transition-opacity duration-500 ${
+              obraAberta ? "opacity-100" : "opacity-0"
+            }`}
           />
         </Link>
         <button

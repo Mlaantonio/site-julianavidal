@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import type { Obra } from "@/data/obras";
 import DetalheObra from "./DetalheObra";
+import { useObraAberta } from "./ObraAbertaContext";
 
 /*
  * Galeria "canvas" infinita: as obras ficam espalhadas numa grade que se repete
@@ -50,6 +51,10 @@ function montarSlots(obras: Obra[]): Slot[] {
 export default function Galeria({ obras }: { obras: Obra[] }) {
   const [slots] = useState(() => montarSlots(obras));
   const [aberta, setAberta] = useState<{ index: number; rect: DOMRect } | null>(null);
+  const { setObraAberta } = useObraAberta();
+
+  // Se sair da página com uma obra aberta, o logo volta ao emblema
+  useEffect(() => () => setObraAberta(false), [setObraAberta]);
 
   const palcoRef = useRef<HTMLDivElement>(null);
   const itensRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -163,12 +168,14 @@ export default function Galeria({ obras }: { obras: Obra[] }) {
     if (!img) return;
     m.pausado = true;
     setAberta({ index, rect: img.getBoundingClientRect() });
+    setObraAberta(true);
   };
 
   const fechar = useCallback(() => {
     mov.current.pausado = false;
     setAberta(null);
-  }, []);
+    setObraAberta(false);
+  }, [setObraAberta]);
 
   const centralizar = () => {
     const m = mov.current;

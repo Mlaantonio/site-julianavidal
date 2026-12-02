@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Marcellus } from "next/font/google";
 import Header from "@/components/Header";
+import { ObraAbertaProvider } from "@/components/ObraAbertaContext";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
@@ -21,8 +22,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" className={`${sans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
-        <Header />
-        <main className="flex-1">{children}</main>
+        <ObraAbertaProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+        </ObraAbertaProvider>
       </body>
     </html>
   );
